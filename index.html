@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NannyLink SA</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-color: #F8F9FA;
+        }
+
+        /* Navigation Bar */
+
+        .navbar{
+            background-color: #7A2E9B;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 30px;
+        }
+
+        .navbar .logo{
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a{
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            color: #0FA7A5;
+        }
+
+        /* Main Content */
+
+        .container{
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .main-logo{
+            font-size: 48px;
+            font-weight: bold;
+            color: #7A2E9B;
+            margin-bottom: 15px;
+        }
+
+        .heading{
+            font-size: 22px;
+            color: #333333;
+            margin-bottom: 30px;
+        }
+
+        /* Search Section */
+
+        .search-container{
+            margin-bottom: 35px;
+        }
+
+        .search-btn{
+            background-color: #0FA7A5;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            padding: 13px 20px;
+            margin-left: 10px;
+
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover{
+            background-color: #7A2E9B;
+        }
+
+        /* Hero Image */
+
+        .hero-image-container{
+            position: relative;
+            width: 90%;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .hero-image-container img{
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Overlay Text */
+
+        .overlay-text{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            background-color: rgba(122,46,155,0.8);
+
+            color: white;
+            padding: 18px 25px;
+
+            border-radius: 10px;
+
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+
+    <div class="navbar">
+
+        <div class="logo">NannyLink SA</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="search.html">Search</a>
+            <a href="profile.html">Profile</a>
+            <a href="booking.html">Booking</a>
+            <a href="admin.html">Admin</a>
+        </div>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="container">
+
+        <div class="main-logo">NannyLink SA</div>
+
+        <div class="heading">
+            Find Trusted Nannies Near You
+        </div>
+
+       <div class="search-container">
+
+    <button class="search-btn"
+            onclick="location.href='search.html'">
+        Find a Nanny
+    </button>
+
+</div>
+
+        <div class="hero-image-container">
+
+            <img
+            src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9"
+            alt="Nanny caring for child">
+
+            <div class="overlay-text">
+                Trusted Childcare You Can Rely On
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

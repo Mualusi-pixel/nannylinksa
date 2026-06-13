@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanny Profile - NannyLink SA</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-color: #F8F9FA;
+        }
+
+        /* Navigation Bar */
+
+        .navbar{
+            background-color: #7A2E9B;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 30px;
+        }
+
+        .logo{
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a{
+            color: white;
+            text-decoration: none;
+
+            margin-left: 20px;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            color: #0FA7A5;
+        }
+
+        /* Header */
+
+        .header{
+            background-color: #7A2E9B;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .header h2{
+            font-size: 28px;
+        }
+
+        /* Profile Container */
+
+        .container{
+            max-width: 700px;
+            margin: 40px auto;
+
+            background-color: white;
+            padding: 30px;
+
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Name */
+
+        .name{
+            font-size: 32px;
+            font-weight: bold;
+            color: #7A2E9B;
+            margin-bottom: 15px;
+        }
+
+        .info{
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        /* Rating */
+
+        .rating{
+            margin: 15px 0;
+            font-size: 22px;
+        }
+
+        /* Bio */
+
+        .bio{
+            margin: 20px 0;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* Availability */
+
+        .availability{
+            margin: 20px 0;
+            padding: 15px;
+
+            background-color: #E8F8F7;
+            border-left: 5px solid #0FA7A5;
+
+            border-radius: 8px;
+        }
+
+        /* Skills */
+
+        .skills{
+            margin-top: 20px;
+        }
+
+        .skills h3{
+            color: #7A2E9B;
+            margin-bottom: 10px;
+        }
+
+        .skills ul{
+            padding-left: 20px;
+            color: #555;
+        }
+
+        .skills li{
+            margin-bottom: 8px;
+        }
+
+        /* Button */
+
+        .btn{
+            width: 100%;
+            padding: 14px;
+
+            background-color: #0FA7A5;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 25px;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover{
+            background-color: #7A2E9B;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <div class="navbar">
+
+        <div class="logo">NannyLink SA</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="search.html">Search</a>
+            <a href="profile.html">Profile</a>
+            <a href="booking.html">Booking</a>
+            <a href="admin.html">Admin</a>
+        </div>
+
+    </div>
+
+    <!-- Header -->
+
+    <div class="header">
+        <h2>Nanny Profile</h2>
+    </div>
+
+    <!-- Profile Card -->
+
+    <div class="container">
+
+        <div class="name">Amanda K.</div>
+
+        <div class="info">📍 Midrand, Gauteng</div>
+        <div class="info">🧒 2 Years Experience</div>
+        <div class="info">🎓 Childcare assistant certificate</div>
+
+        <div class="rating">⭐⭐⭐</div>
+
+        <div class="bio">
+      Amanda is an enthusiastic and caring nanny who enjoys supporting children's learning and development. She has experience with toddlers and preschool-aged children and is known for her patience and friendly personality.
+        </div>
+
+        <div class="availability">
+            <strong>Availability:</strong><br>
+            Weekends and Public Holidays: 09:00 - 19:00<br>
+           
+        </div>
+
+        <div class="skills">
+
+            <h3>Key Skills</h3>
+
+            <ul>
+                <li>Toddler care</li>
+                <li>Creative play</li>
+                <li>Storytelling</li>
+                <li>Basic First Aid</li>
+             
+            </ul>
+
+        </div>
+
+      <button class="btn"
+onclick="
+localStorage.setItem('selectedNanny','Amanda K.');
+location.href='booking.html';
+">
+Book Now
+</button>
+
+    </div>
+
+</body>
+</html>

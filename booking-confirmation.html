@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmed</title>
+
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:#F8F9FA;
+            text-align:center;
+            padding-top:100px;
+        }
+
+        .box{
+            background:white;
+            max-width:500px;
+            margin:auto;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            color:#0FA7A5;
+        }
+
+        .btn{
+            background:#7A2E9B;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:8px;
+            cursor:pointer;
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+
+    <h1>✓ Booking Confirmed</h1>
+
+    <p>
+        Your payment was successful and your booking has been confirmed.
+    </p>
+
+    <br>
+
+    <p>
+        <strong>Nanny:</strong>
+        <span id="nannyName">Loading...</span>
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        Paid
+    </p>
+
+    <p>
+        <strong>Reference:</strong>
+        <span id="reference"></span>
+    </p>
+
+    <button class="btn"
+        onclick="location.href='search.html'">
+        Back to Search
+    </button>
+
+</div>
+    <button class="btn"
+        onclick="location.href='search.html'">
+        Back to Search
+    </button>
+
+</div>
+<script>
+
+let nanny =
+    localStorage.getItem("selectedNanny");
+
+if(nanny){
+
+    document.getElementById("nannyName").innerHTML =
+        nanny;
+
+}else{
+
+    document.getElementById("nannyName").innerHTML =
+        "Sarah M.";
+}
+
+document.getElementById("reference").innerHTML =
+    "NL" + Math.floor(Math.random() * 10000);
+
+</script>
+</body>
+</html>

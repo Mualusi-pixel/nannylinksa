@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Nannies - NannyLink SA</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-color: #F8F9FA;
+        }
+
+        /* Navigation Bar */
+
+        .navbar{
+            background-color: #7A2E9B;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 30px;
+        }
+
+        .logo{
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a{
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            color: #0FA7A5;
+        }
+
+        /* Header */
+
+        .header{
+            background-color: #7A2E9B;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1{
+            font-size: 28px;
+        }
+
+        /* Search Section */
+
+        .search-section{
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .search-box{
+            width: 80%;
+            max-width: 450px;
+
+            padding: 12px;
+
+            border: 2px solid #7A2E9B;
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+        /* Cards */
+
+        .cards{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            gap: 25px;
+            padding: 20px 30px 40px;
+        }
+
+        .card{
+            background-color: white;
+            width: 260px;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+            transition: 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+        }
+
+        .card h3{
+            color: #7A2E9B;
+            margin-bottom: 10px;
+        }
+
+        .card p{
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .rating{
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        /* Button */
+
+        .btn{
+            background-color: #0FA7A5;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            padding: 10px 18px;
+
+            font-weight: bold;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover{
+            background-color: #7A2E9B;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+
+    <div class="navbar">
+
+        <div class="logo">NannyLink SA</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="search.html">Search</a>
+            <a href="profile.html">Profile</a>
+            <a href="booking.html">Booking</a>
+            <a href="admin.html">Admin</a>
+        </div>
+
+    </div>
+
+    <!-- Header -->
+
+    <div class="header">
+        <h1>Search Trusted Nannies</h1>
+    </div>
+
+    <!-- Search Bar -->
+
+<div class="search-section">
+
+   <input type="text"
+   id="searchInput"
+   class="search-box"
+   placeholder="Search by location or name..."
+   onkeyup="searchNannies()">
+
+   <p id="noResults"
+      style="display:none;
+             color:#7A2E9B;
+             margin-top:15px;
+             font-weight:bold;">
+      User not found
+   </p>
+
+</div>
+
+    <!-- Nanny Cards -->
+
+    <div class="cards">
+
+ <div class="card nanny-card" onclick="selectNanny('Sarah M.', 'sarahprofile.html')">
+    <h3>Sarah M.</h3>
+    <p>Johannesburg</p>
+    <p>5 Years Experience</p>
+    <p>First Aid Certified</p>
+    <p class="rating">⭐⭐⭐⭐</p>
+</div>
+
+       <div class="card nanny-card" onclick="selectNanny('Nomsa D.', 'nomsaprofile.html')">
+            <h3>Nomsa D.</h3>
+			<p>Pretoria</p>
+            <p>3 Years Experience</p>
+            <p>Available Weekdays</p>
+            <p class="rating">⭐⭐⭐⭐⭐</p>
+</div>
+
+       <div class="card nanny-card" onclick="selectNanny('Jessica P.', 'jessicaprofile.html')">
+            <h3>Jessica P.</h3>
+			<p>Sandton</p>
+            <p>4 Years Experience</p>
+            <p>Infant Care Specialist</p>
+            <p class="rating">⭐⭐⭐⭐</p>
+  </div>
+
+       <div class="card nanny-card" onclick="selectNanny('Amanda K.', 'amandaprofile.html')">
+            <h3>Amanda K.</h3>
+			<p>Midrand</p>
+            <p>2 Years Experience</p>
+            <p>Weekend Availability</p>
+            <p class="rating">⭐⭐⭐</p>
+
+        </div>
+
+    </div>
+
+
+<script>
+function selectNanny(name, page){
+
+    localStorage.setItem(
+        "selectedNanny",
+        name
+    );
+
+    window.location.href = page;
+}
+
+</script>
+
+<script>
+function searchNannies() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.getElementsByClassName("nanny-card");
+    let noResults = document.getElementById("noResults");
+
+    let found = false;
+
+    for (let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            cards[i].style.display = "block";
+            found = true;
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+
+    if (found) {
+        noResults.style.display = "none";
+    } else {
+        noResults.style.display = "block";
+    }
+}
+</script>
+</body>
+</html>

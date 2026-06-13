@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - NannyLink SA</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background-color:#F8F9FA;
+}
+
+/* Navigation */
+
+.navbar{
+    background-color:#7A2E9B;
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 30px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.nav-links a:hover{
+    color:#0FA7A5;
+}
+
+/* Header */
+
+.header{
+    background-color:#7A2E9B;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* Payment Card */
+
+.container{
+    max-width:600px;
+    margin:40px auto;
+
+    background:white;
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.title{
+    text-align:center;
+    color:#7A2E9B;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.summary{
+    background:#E8F8F7;
+    border-left:5px solid #0FA7A5;
+
+    padding:15px;
+    margin-bottom:25px;
+
+    border-radius:8px;
+}
+
+.label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.input{
+    width:100%;
+    padding:12px;
+
+    border:2px solid #ddd;
+    border-radius:8px;
+}
+
+.input:focus{
+    border-color:#7A2E9B;
+    outline:none;
+}
+
+/* Payment Methods */
+
+.payment-methods{
+    margin-top:20px;
+}
+
+.payment-methods label{
+    display:block;
+    margin-bottom:10px;
+}
+
+/* Button */
+
+.btn{
+    width:100%;
+    padding:14px;
+
+    margin-top:25px;
+
+    background:#0FA7A5;
+    color:white;
+
+    border:none;
+    border-radius:8px;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#7A2E9B;
+}
+
+.secure{
+    text-align:center;
+    color:#666;
+    margin-top:15px;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">NannyLink SA</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="booking.html">Booking</a>
+    </div>
+
+</div>
+
+<div class="header">
+    <h2>Secure Payment</h2>
+</div>
+
+<div class="container">
+
+    <div class="title">Payment Gateway</div>
+
+    <div class="summary">
+    <strong>Booking Summary</strong><br><br>
+
+    Nanny: <span id="nannyName">Loading...</span><br>
+    Service: Childcare<br>
+    Duration: 4 Hours<br>
+    Amount Due: <strong>R500.00</strong>
+</div>
+
+    <label class="label">Cardholder Name</label>
+    <input type="text" class="input">
+
+    <label class="label">Card Number</label>
+    <input type="text" class="input" placeholder="1234 5678 9012 3456">
+
+    <label class="label">Expiry Date</label>
+    <input type="month" class="input">
+
+    <label class="label">CVV</label>
+    <input type="password" class="input">
+
+    <div class="payment-methods">
+
+        <label>
+            <input type="radio" name="payment">
+            Credit / Debit Card
+        </label>
+
+        <label>
+            <input type="radio" name="payment">
+            EFT
+        </label>
+
+        <label>
+            <input type="radio" name="payment">
+            Mobile Banking
+        </label>
+
+    </div>
+
+    <button class="btn" onclick="processPayment()">
+    Pay R500.00
+</button>
+
+<div id="paymentSuccess"
+     style="
+     display:none;
+     margin-top:20px;
+     background:#d4edda;
+     color:#155724;
+     padding:15px;
+     border-radius:8px;
+     text-align:center;">
+     
+     Payment Successful! Your booking has been confirmed.
+</div>
+    <div class="secure">
+        Secure payment powered by NannyLink SA
+    </div>
+
+</div>
+<script>
+
+// Show selected nanny
+
+let nanny =
+    JSON.parse(
+        localStorage.getItem("selectedNanny")
+    );
+
+if(nanny){
+
+   document.getElementById("nannyName").innerHTML =
+    nanny.name;
+
+}else{
+
+    document.getElementById("nannyName").innerHTML =
+        "Sarah M.";
+}
+
+// Payment button
+
+function processPayment(){
+
+    document.getElementById(
+        "paymentSuccess"
+    ).style.display = "block";
+
+  let bookings =
+    JSON.parse(localStorage.getItem("bookings")) || [];
+
+bookings.push({
+    nanny: document.getElementById("nannyName").innerHTML,
+    status: "Paid"
+});
+
+localStorage.setItem(
+    "bookings",
+    JSON.stringify(bookings)
+);
+
+setTimeout(function(){
+
+    window.location.href =
+        "booking-confirmation.html";
+
+}, 3000);
+}
+
+</script>
+</body>
+</html>
